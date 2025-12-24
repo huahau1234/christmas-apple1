@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>圣诞苹果 🎄🍎</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: Arial, sans-serif;
+        }
+        canvas {
+            border: 2px solid #d32f2f;
+            border-radius: 10px;
+            background-color: #f0f8ff;
+        }
+        h1 {
+            color: #d32f2f;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>圣诞快乐 🎅</h1>
+    <canvas id="christmasApple" width="800" height="600"></canvas>
+
+    <script>
+        // 获取Canvas和上下文
+        const canvas = document.getElementById('christmasApple');
+        const ctx = canvas.getContext('2d');
+
+        // 定义圣诞主题颜色
+        const COLORS = {
+            RED: "#d32f2f",
+            GREEN: "#2e7d32",
+            BROWN: "#8d6e63",
+            YELLOW: "#ffc107",
+            WHITE: "#ffffff",
+            LIGHT_BLUE: "#f0f8ff"
+        };
+
+        // 绘制苹果
+        function drawApple(x, y) {
+            // 苹果主体
+            ctx.beginPath();
+            ctx.arc(x, y, 80, 0, Math.PI * 2);
+            ctx.fillStyle = COLORS.RED;
+            ctx.fill();
+            
+            // 苹果果柄
+            ctx.beginPath();
+            ctx.strokeStyle = COLORS.BROWN;
+            ctx.lineWidth = 5;
+            ctx.moveTo(x + 60, y - 60);
+            ctx.lineTo(x + 90, y - 90);
+            ctx.stroke();
+            
+            // 果柄叶子
+            ctx.beginPath();
+            ctx.strokeStyle = COLORS.GREEN;
+            ctx.lineWidth = 3;
+            // 左叶子
+            ctx.moveTo(x + 90, y - 90);
+            ctx.quadraticCurveTo(x + 100, y - 110, x + 80, y - 120);
+            ctx.stroke();
+            
+            // 右叶子
+            ctx.beginPath();
+            ctx.moveTo(x + 90, y - 90);
+            ctx.quadraticCurveTo(x + 110, y - 80, x + 120, y - 100);
+            ctx.stroke();
+        }
+
+        // 绘制星星
+        function drawStar(x, y, size) {
+            ctx.beginPath();
+            // 绘制五角星
+            for (let i = 0; i < 5; i++) {
+                ctx.lineTo(
+                    x + size * Math.cos((18 + i * 72) * Math.PI / 180),
+                    y - size * Math.sin((18 + i * 72) * Math.PI / 180)
+                );
+                ctx.lineTo(
+                    x + size/2 * Math.cos((54 + i * 72) * Math.PI / 180),
+                    y - size/2 * Math.sin((54 + i * 72) * Math.PI / 180)
+                );
+            }
+            ctx.closePath();
+            ctx.fillStyle = COLORS.YELLOW;
+            ctx.fill();
+        }
+
+        // 绘制雪花
+        function drawSnowflake(x, y, size) {
+            ctx.strokeStyle = COLORS.WHITE;
+            ctx.lineWidth = 2;
+            
+            // 绘制8瓣雪花
+            for (let i = 0; i < 8; i++) {
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+                ctx.lineTo(
+                    x + size * Math.cos(i * 45 * Math.PI / 180),
+                    y + size * Math.sin(i * 45 * Math.PI / 180)
+                );
+                ctx.stroke();
+            }
+            
+            // 雪花中心
+            ctx.beginPath();
+            ctx.arc(x, y, 3, 0, Math.PI * 2);
+            ctx.fillStyle = COLORS.WHITE;
+            ctx.fill();
+        }
+
+        // 绘制圣诞帽
+        function drawSantaHat(x, y) {
+            // 帽子主体
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.quadraticCurveTo(x + 40, y - 40, x + 80, y);
+            ctx.lineTo(x, y);
+            ctx.fillStyle = COLORS.RED;
+            ctx.fill();
+            
+            // 帽子毛边
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.quadraticCurveTo(x + 40, y + 10, x + 80, y);
+            ctx.lineTo(x, y);
+            ctx.fillStyle = COLORS.WHITE;
+            ctx.fill();
+            
+            // 帽子顶端毛球
+            ctx.beginPath();
+            ctx.arc(x + 80, y - 30, 10, 0, Math.PI * 2);
+            ctx.fillStyle = COLORS.WHITE;
+            ctx.fill();
+        }
+
+        // 绘制文字
+        function drawText() {
+            ctx.font = "bold 30px Arial";
+            ctx.fillStyle = COLORS.RED;
+            ctx.textAlign = "center";
+            ctx.fillText("圣诞快乐 🎄🍎", canvas.width / 2, 80);
+        }
+
+        // 主绘制函数
+        function drawAll() {
+            // 清空画布
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // 绘制主体元素
+            drawApple(canvas.width / 2, canvas.height / 2 + 50); // 苹果
+            drawStar(550, 150, 30); // 星星
+            drawSnowflake(200, 150, 20); // 左上角雪花
+            drawSnowflake(650, 400, 15); // 右下角雪花
+            drawSantaHat(250, 250); // 圣诞帽
+            drawText(); // 文字
+        }
+
+        // 初始化绘制
+        drawAll();
+
+        // 添加简单的动画效果（雪花飘落）
+        let snowY1 = 150, snowY2 = 400;
+        function animateSnow() {
+            // 重置雪花位置
+            ctx.clearRect(180, 130, 60, 40);
+            ctx.clearRect(630, 380, 40, 30);
+            
+            // 更新雪花位置
+            snowY1 += 1;
+            snowY2 += 1.5;
+            
+            // 重置位置
+            if (snowY1 > canvas.height) snowY1 = 0;
+            if (snowY2 > canvas.height) snowY2 = 0;
+            
+            // 重新绘制雪花
+            drawSnowflake(200, snowY1, 20);
+            drawSnowflake(650, snowY2, 15);
+            
+            requestAnimationFrame(animateSnow);
+        }
+
+        // 启动雪花动画
+        animateSnow();
+    </script>
+</body>
+</html>
